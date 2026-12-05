@@ -1,6 +1,12 @@
 
 # skymodelr<img src="man/figures/hex.png" align="right" width=250/>
 
+<!-- badges: start -->
+
+[![Code coverage](https://www.skymodelr.com/coverage/coverage.svg)](https://www.skymodelr.com/coverage/index.html)
+
+<!-- badges: end -->
+
 **skymodelr** generates physically‑plausible sky domes and night skies
 as high‑dynamic‑range EXR images/arrays directly from R. It provides the
 Hosek–Wilkie analytic sky model and (optionally) the 2021–22 Prague
