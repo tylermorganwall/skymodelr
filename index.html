@@ -31,6 +31,7 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="active nav-item"><a class="nav-link" href="index.html"><span class="fa fa-home"></span></a></li>
+<li class="nav-item"><a class="nav-link" href="coverage/index.html">Coverage</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><a class="nav-link" href="reference/index.html"><span class="fa fa-file-code-o"></span> functions</a></li>
@@ -45,6 +46,9 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="skymodelr">skymodelr<img src="reference/figures/hex.png" align="right" width="250/"><a class="anchor" aria-label="anchor" href="#skymodelr"></a>
 </h1></div>
+<!-- badges: start -->
+
+<!-- badges: end -->
 <p><strong>skymodelr</strong> generates physically‑plausible sky domes and night skies as high‑dynamic‑range EXR images/arrays directly from R. It provides the Hosek–Wilkie analytic sky model and (optionally) the 2021–22 Prague spectral sky model (below‑horizon sun, altitude, and wide‑spectrum support). It also includes options to add a physically-accurate moon that models phase correctly, adjusts orientation based on the viewers latitude and longitude, accounts for changes in brightness due to distance variation, opposition surge, and atmospheric attenuation. <code>skymodelr</code> also includes the option to add an accurate visible star field aligned to observer location/time. Outputs are lat‑long environment maps (2:1 equirectangular) that you can feed into renderers (such as <em>rayrender</em>).</p>
 <p><code><a href="reference/generate_sky_latlong.html">generate_sky_latlong()</a></code> composes a full sky environment using the functions <code><a href="reference/generate_sky.html">generate_sky()</a></code>, <code><a href="reference/generate_moon_latlong.html">generate_moon_latlong()</a></code>, and <code><a href="reference/generate_stars.html">generate_stars()</a></code> for a specific latitude, longitude, and time. By default <code><a href="reference/generate_sky_latlong.html">generate_sky_latlong()</a></code> only includes the sun’s contribution, but you can also include stars and the moon by setting <code>moon = TRUE</code> and <code>stars = TRUE</code>.</p>
 <p><img src="reference/figures/startrailscolor.jpg"></p>
@@ -406,9 +410,9 @@
 <span>  hosek <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">generate_ground</span><span class="op">(</span>depth <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span>, material<span class="op">=</span><span class="fu">diffuse</span><span class="op">(</span>color<span class="op">=</span><span class="st">"grey20"</span>, checkercolor <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span>,spheresize <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">add_object</span><span class="op">(</span><span class="fu">obj_model</span><span class="op">(</span><span class="fu">r_obj</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu">render_scene</span><span class="op">(</span>environment_light <span class="op">=</span> <span class="va">day_exr</span>, iso<span class="op">=</span><span class="fl">10</span>, </span>
+<span><span class="fu"><a href="http://www.rayrender.net/reference/generate_ground.html" class="external-link">generate_ground</a></span><span class="op">(</span>depth <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span>, material<span class="op">=</span><span class="fu"><a href="http://www.rayrender.net/reference/diffuse.html" class="external-link">diffuse</a></span><span class="op">(</span>color<span class="op">=</span><span class="st">"grey20"</span>, checkercolor <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span>,spheresize <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="http://www.rayrender.net/reference/add_object.html" class="external-link">add_object</a></span><span class="op">(</span><span class="fu"><a href="http://www.rayrender.net/reference/obj_model.html" class="external-link">obj_model</a></span><span class="op">(</span><span class="fu"><a href="http://www.rayrender.net/reference/r_obj.html" class="external-link">r_obj</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="http://www.rayrender.net/reference/render_scene.html" class="external-link">render_scene</a></span><span class="op">(</span>environment_light <span class="op">=</span> <span class="va">day_exr</span>, iso<span class="op">=</span><span class="fl">10</span>, </span>
 <span>               clamp_value <span class="op">=</span> <span class="fl">1000</span>, fov <span class="op">=</span> <span class="fl">80</span>, lookfrom <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">0</span>,<span class="op">-</span><span class="fl">1</span><span class="op">)</span>, aperture <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/unnamed-chunk-2-1.png"><!-- --></p>
 <p>And a sunset sky, with the sun coming from due North, which is +Z in rayrender. If you are not trying to match a real place, you make adjustments to an existing environment map’s orientation using the <code>rotate_env</code> argument in rayrender.</p>
@@ -423,16 +427,16 @@
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co">#This has the light coming from north</span></span>
-<span><span class="fu">generate_ground</span><span class="op">(</span>depth <span class="op">=</span> <span class="op">-</span><span class="fl">0.4</span>, material<span class="op">=</span><span class="fu">diffuse</span><span class="op">(</span>color<span class="op">=</span><span class="st">"grey20"</span>, checkercolor <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span>,spheresize <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">add_object</span><span class="op">(</span><span class="fu">obj_model</span><span class="op">(</span><span class="fu">r_obj</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu">render_scene</span><span class="op">(</span>environment_light <span class="op">=</span> <span class="va">sunset_exr</span>, iso<span class="op">=</span><span class="fl">10</span>, </span>
+<span><span class="fu"><a href="http://www.rayrender.net/reference/generate_ground.html" class="external-link">generate_ground</a></span><span class="op">(</span>depth <span class="op">=</span> <span class="op">-</span><span class="fl">0.4</span>, material<span class="op">=</span><span class="fu"><a href="http://www.rayrender.net/reference/diffuse.html" class="external-link">diffuse</a></span><span class="op">(</span>color<span class="op">=</span><span class="st">"grey20"</span>, checkercolor <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span>,spheresize <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="http://www.rayrender.net/reference/add_object.html" class="external-link">add_object</a></span><span class="op">(</span><span class="fu"><a href="http://www.rayrender.net/reference/obj_model.html" class="external-link">obj_model</a></span><span class="op">(</span><span class="fu"><a href="http://www.rayrender.net/reference/r_obj.html" class="external-link">r_obj</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="http://www.rayrender.net/reference/render_scene.html" class="external-link">render_scene</a></span><span class="op">(</span>environment_light <span class="op">=</span> <span class="va">sunset_exr</span>, iso<span class="op">=</span><span class="fl">10</span>, </span>
 <span>               clamp_value <span class="op">=</span> <span class="fl">1000</span>, fov <span class="op">=</span> <span class="fl">80</span>, lookfrom <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">0</span>,<span class="op">-</span><span class="fl">1</span><span class="op">)</span>, aperture <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/unnamed-chunk-3-1.png"><!-- --></p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#Rotate the existing env 225 degrees to come from the southwest.</span></span>
-<span><span class="fu">generate_ground</span><span class="op">(</span>depth <span class="op">=</span> <span class="op">-</span><span class="fl">0.4</span>, material<span class="op">=</span><span class="fu">diffuse</span><span class="op">(</span>color<span class="op">=</span><span class="st">"grey20"</span>, checkercolor <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span>,spheresize <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">add_object</span><span class="op">(</span><span class="fu">obj_model</span><span class="op">(</span><span class="fu">r_obj</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu">render_scene</span><span class="op">(</span>environment_light <span class="op">=</span> <span class="va">sunset_exr</span>, iso<span class="op">=</span><span class="fl">20</span>, </span>
+<span><span class="fu"><a href="http://www.rayrender.net/reference/generate_ground.html" class="external-link">generate_ground</a></span><span class="op">(</span>depth <span class="op">=</span> <span class="op">-</span><span class="fl">0.4</span>, material<span class="op">=</span><span class="fu"><a href="http://www.rayrender.net/reference/diffuse.html" class="external-link">diffuse</a></span><span class="op">(</span>color<span class="op">=</span><span class="st">"grey20"</span>, checkercolor <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span>,spheresize <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="http://www.rayrender.net/reference/add_object.html" class="external-link">add_object</a></span><span class="op">(</span><span class="fu"><a href="http://www.rayrender.net/reference/obj_model.html" class="external-link">obj_model</a></span><span class="op">(</span><span class="fu"><a href="http://www.rayrender.net/reference/r_obj.html" class="external-link">r_obj</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="http://www.rayrender.net/reference/render_scene.html" class="external-link">render_scene</a></span><span class="op">(</span>environment_light <span class="op">=</span> <span class="va">sunset_exr</span>, iso<span class="op">=</span><span class="fl">20</span>, </span>
 <span>               clamp_value <span class="op">=</span> <span class="fl">10000</span>, fov <span class="op">=</span> <span class="fl">40</span>, lookfrom <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">1</span>,<span class="op">-</span><span class="fl">4</span><span class="op">)</span>, aperture <span class="op">=</span> <span class="fl">0.05</span>, </span>
 <span>               rotate_env <span class="op">=</span> <span class="fl">225</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/unnamed-chunk-3-2.png"><!-- --></p>
@@ -487,7 +491,12 @@
 </ul>
 </div>
 
-
+<div class="dev-status">
+<h2 data-toc-skip>Dev status</h2>
+<ul class="list-unstyled">
+<li><a href="https://www.skymodelr.com/coverage/index.html" class="external-link"><img src="https://www.skymodelr.com/coverage/coverage.svg" alt="Code coverage"></a></li>
+</ul>
+</div>
 
   </aside>
 </div>
